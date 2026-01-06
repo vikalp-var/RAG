@@ -27,8 +27,6 @@ def load_all_documents(data_dir: str) -> List[Any]:
         except Exception as e:
          print(f"Error loading PDF file {pdf_file}: {e}")
 
-        return documents
-
     #TXT files
     txt_files= list(data_path.glob("*.txt"))
     print(f"Found {len(txt_files)} TXT files: {[str(f) for f in txt_files]}") 
@@ -67,4 +65,6 @@ def load_all_documents(data_dir: str) -> List[Any]:
          documents.extend(loaded)
         except Exception as e:
             print(f"Error loading DOCX file {docx_file}: {e}")    
-
+    
+    print(f"\n✅ Total documents loaded: {len(documents)}")
+    return documents
